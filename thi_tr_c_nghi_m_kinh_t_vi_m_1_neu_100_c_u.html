@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thi Trắc Nghiệm Kinh Tế Vi Mô 1 - NEU (100 Câu)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neu: {
+              DEFAULT: '#003366',
+              light: '#004b93',
+              dark: '#002244',
+              accent: '#f59e0b',
+              bg: '#f1f5f9'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .palette-scroll::-webkit-scrollbar { width: 6px; }
+    .palette-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .palette-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    .option-card { transition: all 0.15s ease-in-out; }
+    .option-card:hover { border-color: #004b93; background-color: #f8fafc; }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-neu text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-white text-neu font-extrabold flex items-center justify-center text-sm shadow">
+          NEU
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">HỆ THỐNG THI TRẮC NGHIỆM KINH TẾ VI MÔ 1</h1>
+          <p class="text-xs text-blue-200 hidden sm:block">Đại học Kinh tế Quốc dân • Ngân hàng 100 câu tổng hợp</p>
+        </div>
+      </div>
+
+      <!-- Exam Controls in Header (Visible during exam) -->
+      <div id="header-controls" class="hidden flex items-center space-x-2 sm:space-x-4">
+        <div class="flex items-center bg-neu-dark px-3 py-1.5 rounded-lg border border-blue-800">
+          <svg class="w-4 h-4 text-amber-400 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timer-display" class="font-mono font-bold text-sm sm:text-base tracking-wider">90:00</span>
+          <button id="toggle-timer-btn" onclick="toggleTimer()" title="Tạm dừng / Tiếp tục đồng hồ" class="ml-2 text-blue-200 hover:text-white focus:outline-none">
+            <svg id="timer-icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+            <svg id="timer-icon-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+        <button onclick="openSubmitModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg shadow transition">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- 1. START SCREEN -->
+    <section id="start-screen" class="max-w-3xl mx-auto mt-4 sm:mt-10 fade-in">
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-200">
+        <div class="bg-gradient-to-r from-neu to-neu-light p-6 sm:p-8 text-white">
+          <span class="inline-block bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide">Đề thi chuẩn cấu trúc máy tính</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Bài Kiểm Tra Tổng Hợp Kinh Tế Vi Mô 1</h2>
+          <p class="text-blue-100 text-sm sm:text-base">Bao phủ toàn bộ 4 chương trọng tâm theo giáo trình Kinh tế học NEU. Chấm điểm tự động và chữa chi tiết từng câu sai sau khi nộp bài.</p>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+              <div class="text-2xl font-extrabold text-neu">100</div>
+              <div class="text-xs text-slate-500 font-medium mt-1">Câu hỏi trắc nghiệm</div>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+              <div class="text-2xl font-extrabold text-neu">90'</div>
+              <div class="text-xs text-slate-500 font-medium mt-1">Thời gian làm bài</div>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+              <div class="text-2xl font-extrabold text-neu">4</div>
+              <div class="text-xs text-slate-500 font-medium mt-1">Phần kiến thức</div>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+              <div class="text-2xl font-extrabold text-neu">10.0</div>
+              <div class="text-xs text-slate-500 font-medium mt-1">Thang điểm chấm</div>
+            </div>
+          </div>
+
+          <h3 class="font-bold text-slate-800 mb-3 text-sm uppercase tracking-wider">Cấu trúc đề thi</h3>
+          <div class="space-y-2 mb-6 text-sm">
+            <div class="flex items-center justify-between p-3 bg-blue-50/60 rounded-lg border border-blue-100">
+              <span class="font-semibold text-neu">Phần 1: Tổng quan về Kinh tế học</span>
+              <span class="text-xs font-bold bg-white text-neu px-2.5 py-1 rounded border border-blue-200">Câu 1 – 20 (20 câu)</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-blue-50/60 rounded-lg border border-blue-100">
+              <span class="font-semibold text-neu">Phần 2: Cung – Cầu, Co giãn & Chính sách CP</span>
+              <span class="text-xs font-bold bg-white text-neu px-2.5 py-1 rounded border border-blue-200">Câu 21 – 45 (25 câu)</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-blue-50/60 rounded-lg border border-blue-100">
+              <span class="font-semibold text-neu">Phần 3: Thị trường, Phúc lợi & Thương mại QT</span>
+              <span class="text-xs font-bold bg-white text-neu px-2.5 py-1 rounded border border-blue-200">Câu 46 – 70 (25 câu)</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-blue-50/60 rounded-lg border border-blue-100">
+              <span class="font-semibold text-neu">Phần 4: Hành vi của hãng & Cấu trúc thị trường</span>
+              <span class="text-xs font-bold bg-white text-neu px-2.5 py-1 rounded border border-blue-200">Câu 71 – 100 (30 câu)</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6">
+            <label for="enable-timer-checkbox" class="flex items-center cursor-pointer text-sm font-medium text-slate-700">
+              <input id="enable-timer-checkbox" type="checkbox" checked class="w-4 h-4 text-neu rounded border-slate-300 mr-2.5 focus:ring-neu">
+              Bật đồng hồ đếm ngược 90 phút (có thể tạm dừng khi đang làm)
+            </label>
+          </div>
+
+          <button onclick="startExam()" class="w-full bg-neu hover:bg-neu-light text-white font-bold text-base sm:text-lg py-4 rounded-xl shadow-md transition flex items-center justify-center">
+            <span>Bắt đầu làm bài</span>
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXAM SCREEN -->
+    <section id="exam-screen" class="hidden fade-in">
+      <!-- Progress Bar -->
+      <div class="bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-slate-200 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center justify-between sm:justify-start space-x-3 text-xs sm:text-sm font-medium">
+          <span class="text-slate-600">Tiến độ: <strong id="progress-text" class="text-neu">0 / 100</strong> câu đã làm</span>
+          <span class="text-slate-300">|</span>
+          <span class="text-amber-600">Đánh dấu: <strong id="flagged-count">0</strong></span>
+        </div>
+        <div class="w-full sm:w-64 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+          <div id="progress-bar" class="bg-neu h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Question Display Area -->
+        <div class="lg:col-span-8 flex flex-col">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 flex-grow flex flex-col">
+            <!-- Question Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
+              <div class="flex items-center space-x-2">
+                <span id="current-q-number" class="bg-neu text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-lg">Câu 1</span>
+                <span id="current-q-section" class="bg-blue-50 text-neu text-xs font-semibold px-3 py-1 rounded-lg border border-blue-100">Phần 1: Tổng quan về Kinh tế học</span>
+              </div>
+              <button id="flag-btn" onclick="toggleFlag()" class="flex items-center text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+                <span id="flag-btn-text">Đánh dấu xem lại</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <div id="question-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6"></div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-3 mb-8 flex-grow"></div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+              <button id="prev-btn" onclick="prevQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition flex items-center disabled:opacity-40 disabled:cursor-not-allowed">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                Câu trước
+              </button>
+
+              <button onclick="openSubmitModal()" class="lg:hidden px-4 py-2.5 rounded-xl bg-amber-500 text-slate-900 font-bold text-sm hover:bg-amber-600 transition">
+                Nộp bài
+              </button>
+
+              <button id="next-btn" onclick="nextQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-neu text-white font-semibold text-sm hover:bg-neu-light transition flex items-center disabled:opacity-40 disabled:cursor-not-allowed">
+                Câu tiếp theo
+                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Palette (Right Sidebar) -->
+        <div class="lg:col-span-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 sticky top-20">
+            <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 flex items-center justify-between">
+              <span>Bảng câu hỏi (1 – 100)</span>
+            </h3>
+
+            <div class="flex flex-wrap gap-3 text-xs text-slate-600 mb-3 pb-3 border-b border-slate-100">
+              <div class="flex items-center"><span class="w-3 h-3 rounded bg-white border border-slate-300 mr-1.5"></span>Chưa làm</div>
+              <div class="flex items-center"><span class="w-3 h-3 rounded bg-neu mr-1.5"></span>Đã làm</div>
+              <div class="flex items-center"><span class="w-3 h-3 rounded bg-amber-400 mr-1.5"></span>Đánh dấu</div>
+            </div>
+
+            <div id="question-palette" class="grid grid-cols-10 sm:grid-cols-10 lg:grid-cols-5 xl:grid-cols-10 gap-1.5 max-h-[340px] lg:max-h-[420px] overflow-y-auto palette-scroll pr-1"></div>
+
+            <button onclick="openSubmitModal()" class="w-full mt-4 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 rounded-xl shadow-sm transition text-sm">
+              Hoàn thành & Nộp bài
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULT & REVIEW SCREEN -->
+    <section id="result-screen" class="hidden fade-in">
+      <!-- Score Overview Card -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden mb-6">
+        <div class="bg-gradient-to-r from-neu to-neu-light text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">KẾT QUẢ BÀI THI KINH TẾ VI MÔ 1</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold" id="result-grade-text">Chúc mừng bạn đã hoàn thành!</h2>
+            <p class="text-blue-100 text-sm mt-1">Thời gian làm bài: <strong id="result-time-taken">00:00</strong></p>
+          </div>
+          <div class="flex items-center space-x-6 bg-white/10 backdrop-blur px-6 py-4 rounded-2xl border border-white/20">
+            <div class="text-center">
+              <div class="text-4xl sm:text-5xl font-extrabold text-amber-400" id="result-score-10">0.0</div>
+              <div class="text-xs text-blue-100 font-medium mt-1">Điểm (Thang 10)</div>
+            </div>
+            <div class="h-12 w-px bg-white/20"></div>
+            <div class="text-center">
+              <div class="text-2xl sm:text-3xl font-bold" id="result-correct-count">0/100</div>
+              <div class="text-xs text-blue-100 font-medium mt-1">Số câu đúng</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+              <span class="text-sm font-semibold text-emerald-800">Số câu đúng</span>
+              <span class="text-xl font-extrabold text-emerald-600" id="stat-correct">0</span>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 flex items-center justify-between">
+              <span class="text-sm font-semibold text-rose-800">Số câu sai</span>
+              <span class="text-xl font-extrabold text-rose-600" id="stat-wrong">0</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-700">Chưa làm</span>
+              <span class="text-xl font-extrabold text-slate-600" id="stat-unanswered">0</span>
+            </div>
+          </div>
+
+          <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3">Thống kê kết quả theo từng phần kiến thức</h3>
+          <div id="section-stats" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="filterReview('wrong')" id="filter-wrong" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border bg-rose-600 text-white border-rose-600">Chỉ xem câu sai</button>
+              <button onclick="filterReview('unanswered')" id="filter-unanswered" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50">Chưa làm</button>
+              <button onclick="filterReview('correct')" id="filter-correct" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50">Câu đúng</button>
+              <button onclick="filterReview('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50">Tất cả 100 câu</button>
+            </div>
+            <button onclick="resetExam()" class="px-5 py-2 rounded-lg bg-neu hover:bg-neu-light text-white font-bold text-xs sm:text-sm transition shadow">
+              Làm lại bài thi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review List -->
+      <div id="review-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+    Ứng dụng ôn luyện trắc nghiệm Kinh tế vi mô 1 • Chuẩn cấu trúc Đại học Kinh tế Quốc dân (NEU)
+  </footer>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div id="submit-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-center text-slate-900 mb-2">Xác nhận nộp bài?</h3>
+      <p id="modal-message" class="text-sm text-center text-slate-600 mb-6"></p>
+      <div class="flex space-x-3">
+        <button onclick="closeSubmitModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          Làm tiếp
+        </button>
+        <button onclick="submitExam()" class="flex-1 py-2.5 rounded-xl bg-neu text-white font-bold text-sm hover:bg-neu-light transition">
+          Nộp bài ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: 100 QUESTIONS BANK & LOGIC -->
+  <script>
+    // Ngân hàng đúng 100 câu hỏi trắc nghiệm Kinh tế vi mô 1 (NEU)
+    // s: section (1..4), q: question, o: [A,B,C,D], a: correct index (0..3), e: explanation
+    const QUESTIONS = [
+      // ==================== PHẦN 1: TỔNG QUAN VỀ KINH TẾ HỌC (1-20) ====================
+      {s:1,q:"Vấn đề cơ bản mà kinh tế học phải nghiên cứu và giải quyết là gì?",o:["Làm thế nào để xóa bỏ hoàn toàn sự khan hiếm trong xã hội","Cách thức xã hội phân bổ các nguồn lực khan hiếm để thỏa mãn nhu cầu vô hạn","Làm thế nào để mọi doanh nghiệp đều thu được lợi nhuận tối đa","Cách thức Chính phủ kiểm soát toàn bộ giá cả trên thị trường"],a:1,e:"Kinh tế học ra đời do mâu thuẫn giữa nhu cầu vô hạn của con người và nguồn lực khan hiếm của xã hội, từ đó nghiên cứu cách phân bổ nguồn lực hiệu quả nhất."},
+      {s:1,q:"Phát biểu nào sau đây thuộc kinh tế học chuẩn tắc?",o:["Khi giá cà phê tăng, lượng cầu về cà phê giảm xuống","Tỷ lệ lạm phát năm nay cao hơn năm ngoái 1,5%","Chính phủ nên tăng trợ cấp thất nghiệp để giảm bất bình đẳng thu nhập","Khi Chính phủ in quá nhiều tiền, mức giá chung sẽ tăng lên"],a:2,e:"Mệnh đề chuẩn tắc mang tính đánh giá chủ quan, khuyến nghị 'nên như thế nào'. Từ khóa nhận biết: 'nên', 'cần phải'."},
+      {s:1,q:"Mệnh đề nào sau đây là mệnh đề thực chứng?",o:["Mức lương tối thiểu cần được nâng lên để đảm bảo đời sống người lao động","Thuế đánh vào hàng xa xỉ phải cao hơn thuế đánh vào hàng thiết yếu","Nếu thuế thuốc lá tăng 15%, lượng tiêu thụ thuốc lá sẽ giảm khoảng 6%","Xã hội nên ưu tiên sự công bằng hơn là hiệu quả kinh tế"],a:2,e:"Mệnh đề thực chứng mô tả thực tế một cách khách quan và có thể kiểm chứng bằng số liệu ('Nếu... thì...')."},
+      {s:1,q:"Trong kinh tế học, 'chi phí cơ hội' của một quyết định là:",o:["Tổng số tiền mặt mà một cá nhân phải bỏ ra","Giá trị của phương án tốt nhất bị bỏ qua khi đưa ra lựa chọn đó","Tổng giá trị của tất cả các phương án bị bỏ qua","Những chi phí đã phát sinh trong quá khứ và không thể thu hồi"],a:1,e:"Chi phí cơ hội luôn được định nghĩa là giá trị của phương án thay thế tốt nhất bị hy sinh."},
+      {s:1,q:"Một sinh viên bỏ 2 giờ đi làm thêm (lương 40.000đ/giờ) để đi xem phim với giá vé 90.000đ. Chi phí cơ hội của việc đi xem phim là:",o:["90.000đ","80.000đ","170.000đ","10.000đ"],a:2,e:"Chi phí cơ hội = Chi phí hiện (vé 90.000đ) + Chi phí ẩn (thu nhập bị mất 2 × 40.000đ = 80.000đ) = 170.000đ."},
+      {s:1,q:"An đang chạy Grab thu nhập 4 triệu/tháng và được offer đi thực tập lương 6 triệu/tháng (giả sử chi phí phát sinh thêm không đổi). Chi phí cơ hội ẩn của việc đi thực tập là:",o:["6 triệu đồng","4 triệu đồng","2 triệu đồng","10 triệu đồng"],a:1,e:"Để đi thực tập toàn thời gian, An phải từ bỏ thu nhập tốt nhất hiện tại là 4 triệu đồng/tháng từ chạy Grab."},
+      {s:1,q:"Cụm từ 'Ceteris paribus' trong các mô hình kinh tế có nghĩa là:",o:["Mọi biến số đều thay đổi cùng chiều","Các yếu tố khác không đổi","Thị trường luôn ở trạng thái cân bằng","Con người luôn có thông tin hoàn hảo"],a:1,e:"Ceteris paribus (giả định các yếu tố khác không đổi) giúp cô lập tác động của một biến số lên biến số đang xét."},
+      {s:1,q:"Theo nguyên lý phân tích cận biên, một chủ thể kinh tế lý trí sẽ tối đa hóa lợi ích ròng (NB) khi:",o:["TB = TC","MB = 0","MB = MC","MB > MC"],a:2,e:"Lợi ích ròng NB = TB - TC đạt cực đại khi đạo hàm NB'(Q) = 0 ⇔ TB'(Q) - TC'(Q) = 0 ⇔ MB = MC."},
+      {s:1,q:"Nếu tại mức sản xuất hiện tại, lợi ích cận biên lớn hơn chi phí cận biên (MB > MC), doanh nghiệp nên:",o:["Giảm sản lượng","Giữ nguyên sản lượng","Tăng thêm sản lượng","Đóng cửa sản xuất"],a:2,e:"Vì sản xuất thêm 1 đơn vị tạo ra lợi ích lớn hơn chi phí bỏ ra nên lợi ích ròng sẽ tiếp tục tăng."},
+      {s:1,q:"Chủ đề nào sau đây thuộc phạm vi nghiên cứu của Kinh tế học vi mô?",o:["Tỷ lệ thất nghiệp quốc gia","Tốc độ tăng trưởng GDP thực tế","Tác động của giá xăng đến hành vi mua xe điện của người tiêu dùng","Chính sách tài khóa mở rộng của Chính phủ"],a:2,e:"Kinh tế vi mô nghiên cứu hành vi và quyết định của từng chủ thể cụ thể (hộ gia đình, doanh nghiệp, một thị trường riêng lẻ)."},
+      {s:1,q:"Ba vấn đề kinh tế cơ bản mà mọi xã hội đều phải trả lời là:",o:["Mua gì, bán gì, giá bao nhiêu?","Sản xuất cái gì, sản xuất như thế nào, sản xuất cho ai?","Đầu tư ở đâu, vay vốn ở đâu, lãi suất bao nhiêu?","Xuất khẩu gì, nhập khẩu gì, tỷ giá bao nhiêu?"],a:1,e:"Do sự khan hiếm nguồn lực, mọi nền kinh tế phải quyết định: Sản xuất cái gì? Như thế nào? Và cho ai?"},
+      {s:1,q:"Trong sơ đồ dòng luân chuyển kinh tế, hộ gia đình đóng vai trò là:",o:["Người bán trên thị trường hàng hóa và người mua trên thị trường yếu tố sản xuất","Người mua trên thị trường hàng hóa và người bán trên thị trường yếu tố sản xuất","Người mua trên cả hai thị trường","Người bán trên cả hai thị trường"],a:1,e:"Hộ gia đình chi tiền mua hàng hóa/dịch vụ và cung cấp yếu tố sản xuất (lao động, vốn, đất đai) để nhận thu nhập."},
+      {s:1,q:"Một điểm nằm bên trong đường giới hạn khả năng sản xuất (PPF) phản ánh:",o:["Nền kinh tế đang sản xuất đạt hiệu quả tối đa","Nền kinh tế không thể đạt tới mức sản lượng đó","Nền kinh tế đang sử dụng nguồn lực chưa hết (không hiệu quả)","Nền kinh tế đang có lạm phát"],a:2,e:"Điểm trên PPF là hiệu quả, ngoài PPF là không thể đạt được, trong PPF là không hiệu quả (thất nghiệp/lãng phí)."},
+      {s:1,q:"Đường PPF thường có dạng cong lõm so với gốc tọa độ là do:",o:["Quy luật chi phí cơ hội tăng dần","Quy luật chi phí cơ hội giảm dần","Quy luật chi phí cơ hội không đổi","Quy luật cầu"],a:0,e:"Nguồn lực không hoàn toàn đồng nhất nên để sản xuất thêm cùng 1 lượng hàng A, xã hội ngày càng phải hy sinh nhiều hơn hàng B."},
+      {s:1,q:"Yếu tố nào sau đây làm đường PPF dịch chuyển ra phía ngoài?",o:["Tỷ lệ thất nghiệp giảm xuống","Chuyển từ điểm bên trong lên điểm nằm trên đường PPF","Có tiến bộ công nghệ mới hoặc gia tăng nguồn lực lao động","Người tiêu dùng thích hàng hóa A hơn hàng hóa B"],a:2,e:"Đường PPF chỉ mở rộng ra ngoài khi năng lực sản xuất tăng lên (công nghệ tiến bộ, tăng vốn, tăng lao động)."},
+      {s:1,q:"Độ dốc tuyệt đối của đường giới hạn khả năng sản xuất (PPF) đo lường:",o:["Tốc độ tăng trưởng kinh tế","Chi phí cơ hội của hàng hóa trên trục hoành tính theo hàng hóa trên trục tung","Lợi ích cận biên của người tiêu dùng","Tổng thặng dư của xã hội"],a:1,e:"Độ dốc |ΔY/ΔX| thể hiện lượng hàng Y phải hy sinh để sản xuất thêm 1 đơn vị hàng X."},
+      {s:1,q:"Nước A cần 2 giờ để làm 1 áo và 4 giờ để làm 1 quần. Nước B cần 3 giờ để làm 1 áo và 3 giờ để làm 1 quần. Nhận định nào đúng?",o:["Nước A có lợi thế tuyệt đối về cả hai hàng hóa","Nước A có lợi thế so sánh về làm áo","Nước B có lợi thế so sánh về làm áo","Nước A có lợi thế so sánh về làm quần"],a:1,e:"Chi phí cơ hội 1 áo ở A là 2/4 = 0,5 quần; ở B là 3/3 = 1 quần. Vì 0,5 < 1 nên A có lợi thế so sánh về làm áo."},
+      {s:1,q:"Theo dữ kiện câu 17, khi hai nước tự do thương mại, mô hình xuất nhập khẩu có lợi cho cả hai là:",o:["A xuất khẩu áo, B xuất khẩu quần","A xuất khẩu quần, B xuất khẩu áo","A xuất khẩu cả hai mặt hàng","Không có lợi ích từ thương mại"],a:0,e:"Mỗi nước nên chuyên môn hóa và xuất khẩu mặt hàng mình có lợi thế so sánh (chi phí cơ hội thấp hơn)."},
+      {s:1,q:"Trong 10 nguyên lý của kinh tế học, nguyên lý nào giải thích tại sao mọi người phản ứng khi giá xăng tăng?",o:["Nguyên lý 1: Con người đối mặt với sự đánh đổi","Nguyên lý 4: Con người phản ứng với các khuyến khích","Nguyên lý 9: Giá tăng khi in quá nhiều tiền","Nguyên lý 10: Đánh đổi giữa lạm phát và thất nghiệp"],a:1,e:"Giá tăng là một khuyến khích làm người tiêu dùng thay đổi hành vi (mua xe tiết kiệm xăng hơn, đi phương tiện công cộng)."},
+      {s:1,q:"Trong nền kinh tế thị trường, Chính phủ có thể cải thiện kết quả thị trường khi xảy ra:",o:["Sự khan hiếm nguồn lực","Thất bại thị trường (ngoại ứng, sức mạnh thị trường)","Lợi thế so sánh giữa các quốc gia","Chi phí cơ hội tăng dần"],a:1,e:"Theo nguyên lý 7, bàn tay vô hình không hoàn hảo khi có thất bại thị trường như ô nhiễm (ngoại ứng) hoặc độc quyền."},
+
+      // ==================== PHẦN 2: CUNG – CẦU, CO GIÃN & CHÍNH SÁCH CP (21-45) ====================
+      {s:2,q:"Theo luật cầu, trong điều kiện các yếu tố khác không đổi, khi giá một hàng hóa tăng lên thì:",o:["Cầu giảm (đường cầu dịch trái)","Lượng cầu giảm (trượt dọc lên trên đường cầu)","Cầu tăng (đường cầu dịch phải)","Lượng cầu tăng"],a:1,e:"Giá của chính hàng hóa đó thay đổi chỉ gây ra sự vận động dọc (thay đổi lượng cầu), không làm dịch chuyển đường cầu."},
+      {s:2,q:"Yếu tố nào sau đây KHÔNG làm dịch chuyển đường cầu về điện thoại thông minh?",o:["Thu nhập của người tiêu dùng tăng lên","Giá của chính điện thoại thông minh đó giảm xuống","Thị hiếu người tiêu dùng chuyển sang dòng máy mới","Giá của ốp lưng và tai nghe không dây giảm mạnh"],a:1,e:"Giá của chính hàng hóa đang xét chỉ gây trượt dọc, các yếu tố ngoài giá mới làm dịch chuyển đường cầu."},
+      {s:2,q:"Nếu thịt bò và thịt lợn là hai hàng hóa thay thế, khi giá thịt bò tăng mạnh thì trên thị trường thịt lợn:",o:["Đường cầu thịt lợn dịch chuyển sang trái","Đường cầu thịt lợn dịch chuyển sang phải","Đường cung thịt lợn dịch chuyển sang phải","Lượng cầu thịt lợn giảm"],a:1,e:"Thịt bò đắt hơn khiến người dân chuyển sang mua nhiều thịt lợn hơn tại mọi mức giá → Cầu thịt lợn tăng (dịch phải)."},
+      {s:2,q:"Khi thu nhập tăng lên mà cầu đối với hàng hóa X giảm xuống, thì X là:",o:["Hàng hóa thông thường","Hàng hóa xa xỉ","Hàng hóa cấp thấp","Hàng hóa thiết yếu"],a:2,e:"Hàng hóa cấp thấp có mối quan hệ nghịch biến giữa thu nhập và cầu (ví dụ: mì tôm giá rẻ, vé xe buýt)."},
+      {s:2,q:"Nếu công nghệ sản xuất giày da được cải tiến giúp giảm chi phí, đồng thời thu nhập người dân tăng (giày da là hàng bình thường), kết quả cân bằng mới là:",o:["Giá tăng, sản lượng không xác định","Giá không xác định, sản lượng tăng","Giá giảm, sản lượng tăng","Giá tăng, sản lượng tăng"],a:1,e:"Cung tăng (S sang phải) và Cầu tăng (D sang phải) chắc chắn làm sản lượng Q tăng, còn giá P không xác định."},
+      {s:2,q:"Khi giá trên thị trường đang cao hơn mức giá cân bằng (P > P_E), thị trường ở trạng thái:",o:["Thiếu hụt hàng hóa, tạo áp lực tăng giá","Dư thừa hàng hóa, tạo áp lực giảm giá","Cân bằng thị trường","Dư thừa hàng hóa, tạo áp lực tăng giá"],a:1,e:"Tại P > P_E, lượng cung lớn hơn lượng cầu (dư thừa/ế hàng) nên người bán phải hạ giá để xả hàng về P_E."},
+      {s:2,q:"Cho hàm cầu Q_D = 120 - 2P và hàm cung Q_S = 2P - 40. Giá và sản lượng cân bằng của thị trường là:",o:["P = 40; Q = 40","P = 30; Q = 60","P = 50; Q = 20","P = 20; Q = 80"],a:0,e:"Cho Q_D = Q_S ⇔ 120 - 2P = 2P - 40 ⇔ 4P = 160 ⇒ P = 40. Thay vào Q = 120 - 2(40) = 40."},
+      {s:2,q:"Độ co giãn của cầu theo giá đo lường:",o:["Độ dốc của đường cầu","Mức độ phản ứng của lượng cầu khi giá thay đổi 1%","Mức độ phản ứng của giá khi lượng cầu thay đổi 1%","Phần trăm thay đổi của thu nhập khi giá thay đổi"],a:1,e:"Công thức: E_P^D = %ΔQ_D / %ΔP, luôn mang dấu âm (hoặc bằng 0) theo luật cầu."},
+      {s:2,q:"Khi giá giảm từ 10 xuống 8 thì lượng cầu tăng từ 40 lên 60. Theo phương pháp trung điểm (co giãn khoảng), |E_P^D| bằng:",o:["1,0","1,8","2,0","0,55"],a:1,e:"E = [(60-40)/(60+40)] × [(10+8)/(8-10)] = (20/100) × (18/-2) = 0,2 × (-9) = -1,8 ⇒ |E| = 1,8."},
+      {s:2,q:"Cho hàm cầu Q = 100 - 4P. Tại mức giá P = 15, hệ số co giãn điểm của cầu theo giá là:",o:["-1,5","-0,67","-4,0","-2,0"],a:0,e:"Tại P = 15 ⇒ Q = 100 - 4(15) = 40. Co giãn điểm E = Q'_P × (P/Q) = -4 × (15/40) = -1,5."},
+      {s:2,q:"Trên một đường cầu tuyến tính dốc xuống, càng di chuyển lên phía trên (mức giá cao hơn), cầu sẽ:",o:["Càng ít co giãn hơn","Càng co giãn nhiều hơn","Có độ co giãn không đổi bằng độ dốc","Luôn co giãn đơn vị"],a:1,e:"Độ dốc không đổi nhưng P tăng và Q giảm nên tỷ số P/Q tăng mạnh → |E_P^D| càng lớn (co giãn hơn)."},
+      {s:2,q:"Một doanh nghiệp biết cầu sản phẩm của mình đang co giãn nhiều (|E_P^D| = 2,5). Để tăng tổng doanh thu (TR), doanh nghiệp nên:",o:["Tăng giá bán","Giảm giá bán","Giữ nguyên giá bán","Giảm sản lượng xuống mức tối thiểu"],a:1,e:"Khi cầu co giãn nhiều (|E| > 1), giá và tổng doanh thu biến động ngược chiều. Giảm giá giúp lượng bán tăng rất mạnh nên TR tăng."},
+      {s:2,q:"Tổng doanh thu (TR) của một hãng đối mặt với đường cầu tuyến tính đạt cực đại tại điểm có:",o:["|E_P^D| = 0","|E_P^D| = 1","|E_P^D| > 1","|E_P^D| = ∞"],a:1,e:"TR đạt cực đại tại trung điểm của đường cầu tuyến tính, nơi có co giãn đơn vị |E_P^D| = 1 (MR = 0)."},
+      {s:2,q:"Khi giá sữa tăng 10%, lượng cầu về ngũ cốc ăn sáng giảm 5%. Hệ số co giãn chéo E_{ngũ cốc, sữa} là:",o:["-0,5 (hàng bổ sung)","+0,5 (hàng thay thế)","-2,0 (hàng bổ sung)","+2,0 (hàng thay thế)"],a:0,e:"E_{X,Y} = %ΔQ_X / %ΔP_Y = -5% / 10% = -0,5 < 0 → Hai hàng hóa bổ sung."},
+      {s:2,q:"Nếu hệ số co giãn của cầu theo thu nhập đối với hàng hóa Y là E_I^D = 1,8 thì Y là:",o:["Hàng hóa cấp thấp","Hàng hóa thiết yếu","Hàng hóa xa xỉ","Hàng hóa độc lập"],a:2,e:"E_I^D > 1: Hàng xa xỉ; 0 < E_I^D ≤ 1: Hàng thiết yếu; E_I^D < 0: Hàng cấp thấp."},
+      {s:2,q:"Đường cung hoàn toàn không co giãn theo giá (E_P^S = 0) có dạng hình học là:",o:["Đường thẳng nằm ngang","Đường thẳng đứng song song trục giá","Đường dốc lên qua gốc tọa độ","Đường cong hyperbol"],a:1,e:"E_P^S = 0 nghĩa là dù giá thay đổi thế nào lượng cung vẫn cố định (đường thẳng đứng)."},
+      {s:2,q:"Giá trần (price ceiling) do Chính phủ quy định chỉ có hiệu lực (ràng buộc thị trường) khi:",o:["Đặt cao hơn giá cân bằng","Đặt thấp hơn giá cân bằng","Đặt bằng đúng giá cân bằng","Không phụ thuộc vào giá cân bằng"],a:1,e:"Giá trần là mức giá tối đa được phép bán. Để có hiệu lực bảo vệ người mua, nó phải nằm dưới giá cân bằng P_E."},
+      {s:2,q:"Hậu quả phổ biến nhất của chính sách giá trần có hiệu lực là:",o:["Dư thừa hàng hóa","Thiếu hụt hàng hóa","Doanh nghiệp tăng sản lượng mạnh","Giá thị trường giảm xuống dưới giá trần"],a:1,e:"Giá bị ép thấp hơn P_E làm lượng cầu tăng vọt trong khi lượng cung giảm → thiếu hụt."},
+      {s:2,q:"Chính sách tiền lương tối thiểu là ví dụ điển hình về:",o:["Giá trần","Giá sàn","Thuế khoán","Trợ cấp sản xuất"],a:1,e:"Lương tối thiểu là mức giá thấp nhất doanh nghiệp phải trả cho lao động → giá sàn trên thị trường lao động."},
+      {s:2,q:"Nếu giá sàn được đặt cao hơn giá cân bằng trên thị trường nông sản, thị trường sẽ xuất hiện:",o:["Thiếu hụt","Dư thừa","Cân bằng mới hiệu quả hơn","Không có tác động gì"],a:1,e:"Giá sàn P_sàn > P_E làm Q_S > Q_D, dẫn đến dư thừa hàng hóa."},
+      {s:2,q:"Khi Chính phủ đánh thuế đơn vị t = 10 trên mỗi sản phẩm bán ra, ai là người thực tế chịu gánh nặng thuế lớn hơn?",o:["Luôn là người bán","Luôn là người mua","Bên nào ít co giãn hơn theo giá","Gánh nặng thuế luôn chia đôi 50-50"],a:2,e:"Quy tắc vàng: Bên nào ít co giãn hơn (phụ thuộc nhiều hơn, khó rời bỏ thị trường) sẽ gánh phần thuế lớn hơn."},
+      {s:2,q:"Nếu đường cầu hoàn toàn co giãn (nằm ngang) và Chính phủ đánh thuế t vào người bán, thì:",o:["Người mua chịu 100% thuế","Người bán chịu 100% thuế","Chia đều cho hai bên","Giá người mua trả tăng đúng bằng t"],a:1,e:"Cầu nằm ngang (E_P^D = -∞) khiến giá người mua trả không thể tăng được → người bán gánh 100% thuế."},
+      {s:2,q:"Cho Q_D = 100 - P và Q_S = P. Nếu Chính phủ đánh thuế t = 10 đvt/sản phẩm, giá người mua trả (P_D) và giá người bán nhận (P_S) sau thuế là:",o:["P_D = 60; P_S = 50","P_D = 55; P_S = 45","P_D = 50; P_S = 40","P_D = 65; P_S = 55"],a:1,e:"Cân bằng hệ: P_D - P_S = 10 và 100 - P_D = P_S ⇒ 100 - (P_S + 10) = P_S ⇒ 2P_S = 90 ⇒ P_S = 45, P_D = 55."},
+      {s:2,q:"Khi Chính phủ đánh thuế t vào người mua thay vì người bán (cùng một mức t), kết quả về sản lượng giao dịch và gánh nặng thuế sẽ:",o:["Người mua chịu thuế nhiều hơn trước","Người bán chịu thuế nhiều hơn trước","Hoàn toàn giống nhau","Sản lượng giảm nhiều hơn"],a:2,e:"Về mặt kinh tế, ai bị thu thuế trên danh nghĩa không quan trọng; gánh nặng thuế và Q_t hoàn toàn như nhau."},
+      {s:2,q:"Khi Chính phủ trợ cấp s đồng/sản phẩm cho nhà sản xuất, điều gì xảy ra?",o:["Đường cung dịch chuyển lên trên/trái","Đường cung dịch chuyển xuống dưới/phải, giá người mua trả giảm","Giá người bán nhận giảm xuống","Sản lượng cân bằng giảm"],a:1,e:"Trợ cấp làm giảm chi phí biên nên đường cung dịch phải/xuống dưới: Q tăng, P_D giảm và P_S tăng."},
+
+      // ==================== PHẦN 3: THỊ TRƯỜNG, PHÚC LỢI & THƯƠNG MẠI QT (46-70) ====================
+      {s:3,q:"Thặng dư tiêu dùng (CS) là phần chênh lệch giữa:",o:["Giá thị trường và chi phí sản xuất","Mức giá tối đa người mua sẵn sàng trả và giá thực tế phải trả","Doanh thu và chi phí cố định","Giá trần và giá cân bằng"],a:1,e:"CS đo lường lợi ích ròng của người mua khi tham gia thị trường: CS = WTP - P."},
+      {s:3,q:"Trên đồ thị cung cầu, thặng dư sản xuất (PS) được biểu diễn bằng diện tích:",o:["Dưới đường cầu và trên mức giá","Trên đường cung và dưới mức giá","Dưới đường cung và trên trục hoành","Giữa đường cầu và đường cung từ 0 đến vô cùng"],a:1,e:"PS là phần diện tích nằm phía trên đường cung (chi phí biên) và phía dưới đường giá thực tế P."},
+      {s:3,q:"Tổng thặng dư xã hội (NSB = CS + PS) đạt giá trị lớn nhất khi thị trường:",o:["Có sự can thiệp bằng giá trần","Có đánh thuế sản lượng","Đạt trạng thái cân bằng tự do của thị trường cạnh tranh hoàn hảo","Hoạt động dưới sự kiểm soát của độc quyền bán"],a:2,e:"Tại cân bằng tự do Q_E, MB = MC nên không còn giao dịch có lợi nào bị bỏ lỡ và không có DWL."},
+      {s:3,q:"Cho hàm cầu P = 60 - 2Q và hàm cung P = 10 + 3Q. Thặng dư tiêu dùng (CS) tại trạng thái cân bằng là:",o:["100","200","400","150"],a:0,e:"Cân bằng: 60 - 2Q = 10 + 3Q ⇔ 5Q = 50 ⇒ Q = 10, P = 40. Đỉnh cầu P_max = 60. CS = 1/2 × (60-40) × 10 = 100."},
+      {s:3,q:"Tiếp tục dữ kiện câu 49, thặng dư sản xuất (PS) tại trạng thái cân bằng là:",o:["150","100","200","250"],a:0,e:"Đáy cung P_min = 10. PS = 1/2 × (40-10) × 10 = 150. Tổng NSB = 250."},
+      {s:3,q:"Phần mất không (DWL - Deadweight Loss) xuất hiện khi:",o:["Giá giảm làm tăng thặng dư tiêu dùng","Thị trường không đạt mức sản lượng cân bằng hiệu quả Q_E","Nhà sản xuất tăng công nghệ làm dịch chuyển đường cung","Người tiêu dùng tăng thu nhập"],a:1,e:"Mọi chính sách (thuế, trợ cấp, giá trần, giá sàn, độc quyền) làm Q lệch khỏi Q_E đều gây ra tổn thất phúc lợi DWL."},
+      {s:3,q:"Cho Q_D = 100 - P và Q_S = P. Nếu Chính phủ đánh thuế t = 20 đvt/sản phẩm, doanh thu thuế (T) của Chính phủ là:",o:["800","1.000","600","400"],a:0,e:"Hệ: P_D - P_S = 20 và 100 - P_D = P_S ⇒ P_S = 40, P_D = 60, Q_t = 40. Doanh thu thuế = t × Q_t = 20 × 40 = 800."},
+      {s:3,q:"Tiếp tục dữ kiện câu 52, phần mất không (DWL) do mức thuế t = 20 gây ra là:",o:["100","200","400","50"],a:0,e:"Cân bằng cũ Q_E = 50. Q_t = 40. DWL = 1/2 × t × (Q_E - Q_t) = 1/2 × 20 × (50-40) = 100."},
+      {s:3,q:"Khi mức thuế đơn vị (t) tăng lên gấp đôi (trong điều kiện cầu, cung tuyến tính), phần mất không (DWL) sẽ:",o:["Tăng gấp đôi","Tăng gấp bốn lần","Không đổi","Giảm đi một nửa"],a:1,e:"Vì DWL là diện tích tam giác có cả đáy (ΔQ) và chiều cao (t) đều tăng gấp đôi ⇒ Diện tích tăng 2 × 2 = 4 lần."},
+      {s:3,q:"Đường cong Laffer chỉ ra mối quan hệ giữa:",o:["Giá và lượng cầu","Thuế suất và tổng doanh thu thuế của Chính phủ","Lạm phát và thất nghiệp","Sản lượng và chi phí cận biên"],a:1,e:"Khi thuế suất quá cao, sản lượng giao dịch giảm mạnh làm tổng doanh thu thuế quay đầu sụt giảm."},
+      {s:3,q:"Một quốc gia có mức giá trần có hiệu lực sẽ làm:",o:["Tăng tổng thặng dư xã hội","Giảm chắc chắn thặng dư sản xuất (PS) và tạo ra DWL","Tăng chắc chắn thặng dư sản xuất (PS)","Không gây ra DWL"],a:1,e:"Giá trần ép giá xuống thấp hơn P_E và làm giảm lượng bán nên PS chắc chắn giảm mạnh, đồng thời xuất hiện DWL."},
+      {s:3,q:"Chính sách trợ cấp của Chính phủ cho sản xuất nông nghiệp có gây ra phần mất không (DWL) không?",o:["Không, vì mọi người đều có lợi","Có, vì sản lượng bị đẩy vượt quá Q_E (chi phí biên vượt giá trị biên)","Không, vì tổng thặng dư tăng lên","Chỉ gây DWL khi cầu thẳng đứng"],a:1,e:"Trợ cấp làm Q_2 > Q_E; đối với những đơn vị dư thêm đó, chi phí sản xuất (S) cao hơn giá trị cho người mua (D) nên tạo tam giác DWL."},
+      {s:3,q:"Nếu một nền kinh tế nhỏ có giá cân bằng trong nước THẤP HƠN giá thế giới (P_nội < P_W), khi mở cửa thương mại nước này sẽ:",o:["Nhập khẩu hàng hóa đó","Xuất khẩu hàng hóa đó","Không giao thương","Đánh thuế nhập khẩu"],a:1,e:"Giá nội địa thấp hơn chứng tỏ nước này có lợi thế so sánh nên sẽ xuất khẩu để hưởng giá cao trên thế giới."},
+      {s:3,q:"Khi một quốc gia xuất khẩu một mặt hàng (P_W > P_nội), nhóm nào được lợi và nhóm nào bị thiệt trong nước?",o:["Người mua được lợi, người bán bị thiệt","Người bán được lợi, người mua bị thiệt","Cả hai đều bị thiệt","Tổng thặng dư xã hội giảm"],a:1,e:"Giá tăng lên P_W làm PS tăng mạnh (vượt phần giảm của CS), người mua trong nước phải mua đắt hơn nên thiệt, còn tổng NSB tăng."},
+      {s:3,q:"Khi một quốc gia nhập khẩu một mặt hàng (P_W < P_nội), tác động đến phúc lợi xã hội (NSB) là:",o:["NSB giảm","NSB tăng lên nhờ CS tăng nhiều hơn phần PS giảm","NSB không đổi","CS giảm mạnh"],a:1,e:"Giá giảm về P_W giúp người tiêu dùng được lợi lớn (CS tăng), bù đắp hết phần thiệt của nhà sản xuất nội địa (PS giảm) và còn dư ra."},
+      {s:3,q:"Cho hàm cầu nội địa P = 100 - Q và cung nội địa P = 20 + Q. Nếu giá thế giới là P_W = 40, lượng nhập khẩu khi tự do thương mại là:",o:["20","40","60","30"],a:1,e:"Tại P_W = 40: Q_D = 100 - 40 = 60; Q_S = 40 - 20 = 20 ⇒ Lượng nhập khẩu = 60 - 20 = 40."},
+      {s:3,q:"Tiếp tục dữ kiện câu 61, nếu Chính phủ đánh thuế nhập khẩu t = 10/sp thì lượng nhập khẩu giảm xuống còn:",o:["10","20","30","0"],a:1,e:"Giá mới = 40 + 10 = 50. Q_D = 50, Q_S = 30 ⇒ Lượng nhập khẩu sau thuế = 50 - 30 = 20."},
+      {s:3,q:"Tiếp tục dữ kiện câu 62, doanh thu thuế nhập khẩu Chính phủ thu được là:",o:["200","400","100","300"],a:0,e:"Doanh thu thuế = t × Lượng nhập khẩu sau thuế = 10 × 20 = 200."},
+      {s:3,q:"Tiếp tục dữ kiện câu 62, phần mất không (DWL) của xã hội do thuế nhập khẩu t = 10 gây ra là:",o:["50","100","150","200"],a:1,e:"Hai tam giác DWL hai bên: 1/2 × 10 × (30-20) + 1/2 × 10 × (60-50) = 50 + 50 = 100."},
+      {s:3,q:"Thuế nhập khẩu và Hạn ngạch nhập khẩu (Quota) tương đương nhau có điểm nào GIỐNG nhau?",o:["Đều mang lại doanh thu thuế bằng nhau cho Chính phủ","Đều làm giá trong nước tăng, giảm lượng nhập khẩu và gây ra cùng mức DWL","Đều làm tăng thặng dư tiêu dùng","Đều làm giảm thặng dư sản xuất nội địa"],a:1,e:"Cả hai đều đẩy giá nội địa lên cùng một mức, làm giảm CS, tăng PS và tạo ra 2 tam giác DWL giống hệt nhau."},
+      {s:3,q:"Điểm KHÁC BIỆT chính giữa Hạn ngạch nhập khẩu (khi không đấu giá) và Thuế nhập khẩu là:",o:["Hạn ngạch không làm tăng giá trong nước","Hạn ngạch tạo ra doanh thu thuế cao hơn","Khoản thu chênh lệch giá rơi vào túi doanh nghiệp có giấy phép nhập khẩu thay vì ngân sách CP","Hạn ngạch không gây ra DWL"],a:2,e:"Nếu CP không đấu giá hạn ngạch, diện tích hình chữ nhật E thuộc về lợi nhuận của nhà nhập khẩu được cấp phép."},
+      {s:3,q:"Thuế quan bảo hộ được đánh giá là gây hại cho:",o:["Nhà sản xuất trong nước","Người tiêu dùng trong nước và hiệu quả chung của nền kinh tế","Ngân sách Chính phủ","Người lao động trong ngành được bảo hộ"],a:1,e:"Người tiêu dùng phải trả giá cao hơn và xã hội chịu phần mất không DWL."},
+      {s:3,q:"Khái niệm 'Giới hạn xuất khẩu tự nguyện' (VER) có tác động kinh tế tương tự như:",o:["Trợ cấp xuất khẩu","Hạn ngạch nhập khẩu","Giá trần","Thuế khoán"],a:1,e:"VER hạn chế lượng hàng nhập từ nước ngoài vào, tương đương hạn ngạch nhập khẩu."},
+      {s:3,q:"Một trong những lập luận thường được dùng để ủng hộ việc hạn chế thương mại là:",o:["Giúp giảm giá hàng hóa cho người tiêu dùng","Bảo vệ các ngành công nghiệp non trẻ trong nước","Tối đa hóa thặng dư tiêu dùng","Triệt tiêu hoàn toàn DWL"],a:1,e:"Bảo hộ ngành non trẻ, an ninh quốc gia, bảo vệ việc làm nội địa là các lý do chính trị - xã hội thường gặp."},
+      {s:3,q:"Khi giá trong nước tăng từ P_W lên P_W + t do thuế nhập khẩu, lượng cung của các nhà sản xuất nội địa sẽ:",o:["Giảm xuống","Tăng lên","Không đổi","Bằng 0"],a:1,e:"Giá cao hơn khuyến khích doanh nghiệp trong nước mở rộng sản xuất (PS tăng thêm)."},
+
+      // ==================== PHẦN 4: HÀNH VI CỦA HÃNG & CẤU TRÚC THỊ TRƯỜNG (71-100) ====================
+      {s:4,q:"Sự khác biệt cơ bản giữa ngắn hạn và dài hạn trong lý thuyết sản xuất là:",o:["Ngắn hạn dưới 1 năm, dài hạn trên 1 năm","Ngắn hạn có ít nhất một đầu vào cố định, dài hạn mọi đầu vào đều biến đổi","Ngắn hạn không có chi phí biến đổi","Dài hạn không có chi phí sản xuất"],a:1,e:"Trong kinh tế học, ngắn hạn và dài hạn được phân biệt bằng khả năng thay đổi các yếu tố đầu vào (K, L)."},
+      {s:4,q:"Năng suất cận biên của lao động (MP_L) phản ánh:",o:["Tổng sản lượng chia cho tổng số lao động","Mức tăng thêm của tổng sản lượng khi thuê thêm 1 đơn vị lao động","Chi phí tăng thêm khi thuê thêm 1 lao động","Lợi nhuận bình quân của mỗi lao động"],a:1,e:"Công thức: MP_L = ΔQ / ΔL = Q'_L (trong điều kiện vốn K cố định)."},
+      {s:4,q:"Quy luật năng suất cận biên giảm dần phát biểu rằng trong ngắn hạn:",o:["Thuê thêm lao động luôn làm tổng sản lượng giảm ngay lập tức","Từ một điểm nào đó, thuê thêm cùng một lượng lao động sẽ làm sản lượng tăng thêm ngày càng ít đi","Năng suất bình quân luôn giảm dần","Chi phí cố định luôn tăng theo sản lượng"],a:1,e:"Khi cố định máy móc/nhà xưởng, càng nhồi nhét thêm lao động thì hiệu quả bổ sung của người sau sẽ giảm dần."},
+      {s:4,q:"Khi một hàm sản xuất Q = f(K, L) có hiệu suất TĂNG theo quy mô, nếu tăng cả K và L lên 2 lần thì Q sẽ:",o:["Tăng đúng 2 lần","Tăng ít hơn 2 lần","Tăng nhiều hơn 2 lần","Không thay đổi"],a:2,e:"f(hK, hL) > h × f(K, L) thể hiện hiệu suất tăng theo quy mô."},
+      {s:4,q:"Khoản chi phí nào sau đây KHÔNG được tính vào chi phí kế toán nhưng lại có trong chi phí kinh tế?",o:["Tiền lương trả cho công nhân","Tiền mua nguyên vật liệu","Chi phí ẩn (như thu nhập bị bỏ lỡ của chủ doanh nghiệp)","Tiền thuê mặt bằng trả bằng tiền mặt"],a:2,e:"Chi phí kinh tế = Chi phí hiện (kế toán) + Chi phí ẩn."},
+      {s:4,q:"Do đó, mối quan hệ giữa lợi nhuận kinh tế và lợi nhuận kế toán (khi có chi phí ẩn dương) là:",o:["Lợi nhuận kinh tế luôn lớn hơn lợi nhuận kế toán","Lợi nhuận kinh tế luôn nhỏ hơn lợi nhuận kế toán","Hai loại lợi nhuận luôn bằng nhau","Lợi nhuận kế toán luôn âm"],a:1,e:"Do chi phí kinh tế trừ thêm cả chi phí ẩn nên lợi nhuận kinh tế luôn nhỏ hơn lợi nhuận kế toán."},
+      {s:4,q:"Đường chi phí cố định bình quân (AFC) có hình dạng:",o:["Hình chữ U","Đường thẳng nằm ngang","Luôn dốc xuống tiến dần về 0 khi sản lượng tăng","Luôn dốc lên"],a:2,e:"Vì AFC = FC / Q, khi FC cố định và Q ngày càng lớn thì AFC giảm liên tục."},
+      {s:4,q:"Trong ngắn hạn, đường chi phí cận biên (MC) luôn cắt đường AVC và ATC tại:",o:["Điểm cao nhất của chúng","Điểm cực tiểu (thấp nhất) của chúng","Điểm hòa vốn","Trục tung"],a:1,e:"Khi MC < AC thì AC giảm; khi MC > AC thì AC tăng; do đó MC cắt cả AVC và ATC đúng tại đáy (min)."},
+      {s:4,q:"Cho hàm tổng chi phí TC = Q² + 10Q + 64. Chi phí cận biên (MC) và mức sản lượng tại điểm hòa vốn (ATC_min) là:",o:["MC = 2Q + 10; Q = 8","MC = 2Q + 10; Q = 16","MC = Q + 10; Q = 8","MC = 2Q; Q = 6"],a:0,e:"MC = TC'_Q = 2Q + 10. Cho MC = ATC ⇔ 2Q + 10 = Q + 10 + 64/Q ⇔ Q² = 64 ⇒ Q = 8."},
+      {s:4,q:"Tiếp tục dữ kiện câu 79, mức giá hòa vốn của doanh nghiệp là:",o:["18","26","32","10"],a:1,e:"Thay Q = 8 vào MC (hoặc ATC): P_hòa vốn = 2(8) + 10 = 26."},
+      {s:4,q:"Tại mức sản lượng Q = 20, nếu MC = 30 và ATC = 35, khi tăng sản lượng lên Q = 21 thì:",o:["ATC sẽ giảm xuống","ATC sẽ tăng lên","ATC không đổi","MC sẽ bằng 0"],a:0,e:"Vì chi phí cận biên (30) nhỏ hơn chi phí trung bình hiện tại (35), nên nó sẽ kéo ATC giảm xuống."},
+      {s:4,q:"Thuế khoán (lump-sum tax) cố định hàng tháng sẽ làm dịch chuyển các đường chi phí nào của doanh nghiệp?",o:["Chỉ làm tăng MC và AVC","Chỉ làm tăng FC và ATC, giữ nguyên MC và AVC","Làm tăng tất cả các đường chi phí","Không ảnh hưởng đến ATC"],a:1,e:"Thuế khoán không phụ thuộc sản lượng nên là chi phí cố định (FC); do đó MC = ΔTC/ΔQ không đổi."},
+      {s:4,q:"Đặc điểm nào KHÔNG phải của thị trường cạnh tranh hoàn hảo (CTHH)?",o:["Có rất nhiều người mua và người bán","Sản phẩm hoàn toàn đồng nhất","Doanh nghiệp có quyền tự đặt giá bán cao hơn thị trường","Tự do gia nhập và rút khỏi thị trường"],a:2,e:"Hãng CTHH là người chấp nhận giá (price taker), không có sức mạnh thị trường."},
+      {s:4,q:"Đường cầu đứng trước một hãng cạnh tranh hoàn hảo có dạng:",o:["Dốc xuống về phía phải","Nằm ngang tại mức giá thị trường (d = MR = P)","Thẳng đứng","Hình chữ U"],a:1,e:"Vì bán bao nhiêu cũng theo giá thị trường P nên đường cầu cá nhân hoàn toàn co giãn (nằm ngang)."},
+      {s:4,q:"Điều kiện tối đa hóa lợi nhuận của hãng cạnh tranh hoàn hảo là:",o:["P = ATC","P = MC (tại nhánh dốc lên của MC)","MR = 0","P = AVC"],a:1,e:"Nguyên tắc chung là MR = MC; với hãng CTHH thì P = MR nên thành P = MC."},
+      {s:4,q:"Trong ngắn hạn, một hãng cạnh tranh hoàn hảo bị lỗ (P < ATC) nhưng VẪN NÊN tiếp tục sản xuất khi:",o:["P < AVC_min","AVC_min < P < ATC_min","P = 0","FC = 0"],a:1,e:"Khi P > AVC_min, doanh thu vẫn đủ bù đắp hết chi phí biến đổi và gỡ lại một phần chi phí cố định FC."},
+      {s:4,q:"Đường cung ngắn hạn của một hãng cạnh tranh hoàn hảo chính là:",o:["Toàn bộ đường chi phí cận biên MC","Phần đường MC nằm phía trên điểm cực tiểu của AVC (điểm đóng cửa)","Phần đường MC nằm phía trên điểm hòa vốn","Đường ATC"],a:1,e:"Khi P < AVC_min hãng đóng cửa (q = 0); chỉ từ AVC_min trở lên hãng mới cung hàng theo P = MC."},
+      {s:4,q:"Một hãng CTHH có FC = 100. Tại mức sản lượng tối đa hóa lợi nhuận q = 10, giá bán P = 25 và AVC = 18. Thặng dư sản xuất (PS) và lợi nhuận (π) là:",o:["PS = 70; π = -30","PS = 100; π = 70","PS = 70; π = 30","PS = 180; π = 80"],a:0,e:"PS = TR - VC = (25-18) × 10 = 70. Lợi nhuận π = PS - FC = 70 - 100 = -30."},
+      {s:4,q:"Trong trạng thái cân bằng dài hạn của thị trường cạnh tranh hoàn hảo, mọi hãng đều thu được:",o:["Lợi nhuận kinh tế dương lớn","Lợi nhuận kinh tế bằng 0 (P = ATC_min)","Lợi nhuận kế toán bằng 0","Thua lỗ nhẹ"],a:1,e:"Tự do gia nhập và rút lui kéo giá về đúng ATC_min, làm lợi nhuận kinh tế triệt tiêu về 0."},
+      {s:4,q:"Hãng độc quyền bán khác biệt với hãng cạnh tranh hoàn hảo ở điểm cơ bản nào?",o:["Hãng độc quyền không có chi phí cố định","Hãng độc quyền là người đặt giá và đối mặt với đường cầu dốc xuống","Hãng độc quyền luôn tối đa hóa doanh thu thay vì lợi nhuận","Hãng độc quyền có đường MC nằm ngang"],a:1,e:"Do duy nhất 1 người bán nên đường cầu của hãng độc quyền chính là đường cầu thị trường (dốc xuống)."},
+      {s:4,q:"Đường doanh thu cận biên (MR) của nhà độc quyền bán tuyến tính so với đường cầu (P = a - bQ) là:",o:["Trùng với đường cầu","Cùng tung độ gốc nhưng có độ dốc gấp đôi (MR = a - 2bQ)","Nằm phía trên đường cầu","Đường thẳng nằm ngang"],a:1,e:"TR = P×Q = aQ - bQ² ⇒ MR = TR'_Q = a - 2bQ."},
+      {s:4,q:"Một hãng độc quyền có đường cầu P = 100 - Q và chi phí cận biên MC = 20. Sản lượng và giá tối đa hóa lợi nhuận là:",o:["Q = 40; P = 60","Q = 80; P = 20","Q = 20; P = 80","Q = 50; P = 50"],a:0,e:"MR = 100 - 2Q. Cho MR = MC ⇔ 100 - 2Q = 20 ⇒ Q = 40. Thay vào cầu: P = 100 - 40 = 60."},
+      {s:4,q:"Hệ số Lerner đo lường sức mạnh độc quyền được tính bằng công thức:",o:["L = (P - ATC)/P","L = (P - MC)/P = -1/E_P^D","L = MR / MC","L = (MC - P)/P"],a:1,e:"Hệ số Lerner L nằm trong khoảng (0, 1); L càng gần 1 thì sức mạnh định giá độc quyền càng lớn."},
+      {s:4,q:"Một nhà độc quyền đang bán ở mức giá P = 80 tại nơi có độ co giãn E_P^D = -4. Để tối đa hóa lợi nhuận, MC tại đó phải bằng:",o:["60","20","40","75"],a:0,e:"L = (P - MC)/P = -1/E = 1/4 = 0,25 ⇒ (80 - MC)/80 = 0,25 ⇒ 80 - MC = 20 ⇒ MC = 60."},
+      {s:4,q:"So với thị trường cạnh tranh hoàn hảo có cùng điều kiện chi phí và cầu, độc quyền bán (không phân biệt giá) gây ra:",o:["Giá thấp hơn và sản lượng cao hơn","Giá cao hơn, sản lượng thấp hơn và phần mất không DWL","Giá cao hơn nhưng không có DWL","Tổng thặng dư xã hội lớn hơn"],a:1,e:"Độc quyền hạn chế sản lượng để đẩy giá lên, làm mất một phần thặng dư xã hội (DWL > 0)."},
+      {s:4,q:"Mục đích chính của việc thực hiện phân biệt giá của nhà độc quyền là:",o:["Giúp người tiêu dùng nghèo được mua rẻ hơn","Chiếm đoạt thặng dư tiêu dùng (CS) để tăng lợi nhuận","Tối thiểu hóa chi phí cố định","Làm tăng DWL cho xã hội"],a:1,e:"Bằng cách bán các mức giá khác nhau, hãng biến CS của khách hàng thành lợi nhuận của mình."},
+      {s:4,q:"Khi nhà độc quyền thực hiện phân biệt giá hoàn hảo (cấp 1), kết quả nào sau đây xảy ra?",o:["Thặng dư tiêu dùng CS bằng 0 và DWL bằng 0","CS đạt mức tối đa","Sản lượng giảm xuống một nửa","Lợi nhuận bằng 0"],a:0,e:"Hãng bán từng đơn vị đúng giá sẵn sàng trả cho đến khi P = MC ⇒ sản lượng bằng CTHH (DWL = 0) và chiếm toàn bộ CS."},
+      {s:4,q:"Đặc điểm nổi bật của thị trường Cạnh tranh độc quyền là:",o:["Sản phẩm hoàn toàn đồng nhất","Chỉ có một vài hãng lớn","Nhiều hãng bán sản phẩm tương tự nhưng có sự khác biệt hóa","Rào cản gia nhập cực kỳ cao"],a:2,e:"Ví dụ: quán cà phê, thời trang, nhà hàng... có nhiều người bán nhưng khác nhau về thương hiệu, chất lượng, vị trí."},
+      {s:4,q:"Trong cân bằng dài hạn, điểm giống nhau giữa Cạnh tranh độc quyền và Cạnh tranh hoàn hảo là:",o:["Đều sản xuất tại ATC_min","Đều đặt P = MC","Lợi nhuận kinh tế đều bằng 0 (P = ATC)","Sản phẩm đều giống hệt nhau"],a:2,e:"Vì cả hai đều tự do gia nhập/rút lui nên lợi nhuận kinh tế dài hạn đều bị kéo về 0."},
+      {s:4,q:"Đặc trưng cốt lõi phân biệt Độc quyền tập đoàn (Oligopoly) với các cấu trúc thị trường khác là:",o:["Lợi nhuận kinh tế dài hạn bằng 0","Sự phụ thuộc lẫn nhau giữa các hãng (dùng Lý thuyết trò chơi để phân tích)","Không có rào cản gia nhập","Sản phẩm hoàn toàn không có thay thế"],a:1,e:"Vì chỉ có vài hãng lớn nên quyết định giá/sản lượng của một hãng ảnh hưởng trực tiếp tới đối thủ."}
+    ];
+
+    const SECTION_NAMES = {
+      1: "Phần 1: Tổng quan về Kinh tế học",
+      2: "Phần 2: Cung – Cầu, Co giãn & Chính sách CP",
+      3: "Phần 3: Thị trường, Phúc lợi & Thương mại QT",
+      4: "Phần 4: Hành vi của hãng & Cấu trúc thị trường"
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // State
+    let currentIndex = 0;
+    let userAnswers = new Array(100).fill(null);
+    let flagged = new Array(100).fill(false);
+    let timerEnabled = true;
+    let timerPaused = false;
+    let totalSeconds = 90 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let isSubmitted = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startExam() {
+      timerEnabled = document.getElementById('enable-timer-checkbox').checked;
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+      document.getElementById('header-controls').classList.remove('hidden');
+
+      buildPalette();
+      renderQuestion(0);
+      updateProgress();
+
+      if (timerEnabled) {
+        remainingSeconds = totalSeconds;
+        document.getElementById('timer-display').textContent = formatTime(remainingSeconds);
+        document.getElementById('toggle-timer-btn').classList.remove('hidden');
+        startTimerInterval();
+      } else {
+        document.getElementById('timer-display').textContent = "∞";
+        document.getElementById('toggle-timer-btn').classList.add('hidden');
+      }
+    }
+
+    function startTimerInterval() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!timerPaused && !isSubmitted) {
+          remainingSeconds--;
+          document.getElementById('timer-display').textContent = formatTime(remainingSeconds);
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            submitExam();
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      timerPaused = !timerPaused;
+      document.getElementById('timer-icon-pause').classList.toggle('hidden', timerPaused);
+      document.getElementById('timer-icon-play').classList.toggle('hidden', !timerPaused);
+    }
+
+    function buildPalette() {
+      const palette = document.getElementById('question-palette');
+      palette.innerHTML = '';
+      for (let i = 0; i < 100; i++) {
+        const btn = document.createElement('button');
+        btn.id = `pal-${i}`;
+        btn.textContent = i + 1;
+        btn.onclick = () => renderQuestion(i);
+        btn.className = 'h-8 rounded-md text-xs font-bold border transition focus:outline-none bg-white text-slate-700 border-slate-300 hover:border-neu';
+        palette.appendChild(btn);
+      }
+    }
+
+    function updatePaletteStyles() {
+      for (let i = 0; i < 100; i++) {
+        const btn = document.getElementById(`pal-${i}`);
+        if (!btn) continue;
+        let cls = 'h-8 rounded-md text-xs font-bold border transition focus:outline-none ';
+        if (flagged[i]) {
+          cls += 'bg-amber-400 text-slate-900 border-amber-500 ';
+        } else if (userAnswers[i] !== null) {
+          cls += 'bg-neu text-white border-neu ';
+        } else {
+          cls += 'bg-white text-slate-700 border-slate-300 hover:border-neu ';
+        }
+        if (i === currentIndex) {
+          cls += 'ring-2 ring-offset-1 ring-blue-500 ';
+        }
+        btn.className = cls;
+      }
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const q = QUESTIONS[idx];
+      document.getElementById('current-q-number').textContent = `Câu ${idx + 1}`;
+      document.getElementById('current-q-section').textContent = SECTION_NAMES[q.s];
+      document.getElementById('question-text').textContent = q.q;
+
+      // Flag button state
+      const flagBtn = document.getElementById('flag-btn');
+      const flagText = document.getElementById('flag-btn-text');
+      if (flagged[idx]) {
+        flagBtn.className = 'flex items-center text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-100 text-amber-800 transition';
+        flagText.textContent = 'Đã đánh dấu';
+      } else {
+        flagBtn.className = 'flex items-center text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition';
+        flagText.textContent = 'Đánh dấu xem lại';
+      }
+
+      // Options
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+      q.o.forEach((optText, optIdx) => {
+        const isSelected = userAnswers[idx] === optIdx;
+        const card = document.createElement('button');
+        card.onclick = () => selectOption(optIdx);
+        card.className = `option-card w-full text-left p-4 rounded-xl border-2 flex items-start space-x-3 ${
+          isSelected
+            ? 'border-neu bg-blue-50/80 shadow-sm'
+            : 'border-slate-200 bg-white'
+        }`;
+        card.innerHTML = `
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ${
+            isSelected ? 'bg-neu text-white' : 'bg-slate-100 text-slate-600'
+          }">${LETTERS[optIdx]}</span>
+          <span class="text-sm sm:text-base text-slate-800 pt-0.5 leading-snug">${optText}</span>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById('prev-btn').disabled = idx === 0;
+      document.getElementById('next-btn').disabled = idx === 99;
+      updatePaletteStyles();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIndex] = optIdx;
+      renderQuestion(currentIndex);
+      updateProgress();
+    }
+
+    function toggleFlag() {
+      flagged[currentIndex] = !flagged[currentIndex];
+      renderQuestion(currentIndex);
+      updateProgress();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    }
+
+    function nextQuestion() {
+      if (currentIndex < 99) renderQuestion(currentIndex + 1);
+    }
+
+    function updateProgress() {
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const flaggedCount = flagged.filter(Boolean).length;
+      document.getElementById('progress-text').textContent = `${answeredCount} / 100`;
+      document.getElementById('flagged-count').textContent = flaggedCount;
+      document.getElementById('progress-bar').style.width = `${answeredCount}%`;
+    }
+
+    function openSubmitModal() {
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const remaining = 100 - answeredCount;
+      const msg = document.getElementById('modal-message');
+      if (remaining > 0) {
+        msg.innerHTML = `Bạn đã làm <strong class="text-neu">${answeredCount}/100</strong> câu. Vẫn còn <strong class="text-rose-600">${remaining} câu chưa làm</strong>. Bạn có chắc chắn muốn nộp bài ngay không?`;
+      } else {
+        msg.innerHTML = `Bạn đã hoàn thành đủ <strong class="text-emerald-600">100/100 câu</strong>. Nhấn "Nộp bài ngay" để xem điểm và chữa bài chi tiết.`;
+      }
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function submitExam() {
+      isSubmitted = true;
+      closeSubmitModal();
+      if (timerInterval) clearInterval(timerInterval);
+
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('header-controls').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      // Calculate score
+      let correct = 0, wrong = 0, unanswered = 0;
+      const secStats = {
+        1: { correct: 0, total: 20 },
+        2: { correct: 0, total: 25 },
+        3: { correct: 0, total: 25 },
+        4: { correct: 0, total: 30 }
+      };
+
+      QUESTIONS.forEach((q, i) => {
+        if (userAnswers[i] === null) {
+          unanswered++;
+        } else if (userAnswers[i] === q.a) {
+          correct++;
+          secStats[q.s].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score10 = (correct / 10).toFixed(1);
+      document.getElementById('result-score-10').textContent = score10;
+      document.getElementById('result-correct-count').textContent = `${correct}/100`;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      document.getElementById('stat-unanswered').textContent = unanswered;
+
+      const timeUsed = timerEnabled ? (totalSeconds - remainingSeconds) : 0;
+      document.getElementById('result-time-taken').textContent = timerEnabled ? formatTime(timeUsed) : 'Không giới hạn';
+
+      let gradeMsg = "Hãy ôn kỹ phần chữa bài bên dưới để cải thiện điểm nhé!";
+      if (correct >= 90) gradeMsg = "Xuất sắc! Bạn đã nắm cực chắc Kinh tế vi mô 1!";
+      else if (correct >= 80) gradeMsg = "Rất tốt! Bạn hoàn toàn đủ tự tin thi đạt điểm A tại NEU.";
+      else if (correct >= 65) gradeMsg = "Khá tốt! Chữa kỹ các câu sai là bạn sẽ bứt phá ngay.";
+      document.getElementById('result-grade-text').textContent = gradeMsg;
+
+      // Render section stats
+      const secContainer = document.getElementById('section-stats');
+      secContainer.innerHTML = '';
+      for (let s = 1; s <= 4; s++) {
+        const st = secStats[s];
+        const pct = Math.round((st.correct / st.total) * 100);
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4';
+        card.innerHTML = `
+          <div class="flex justify-between items-center text-sm font-semibold text-slate-800 mb-2">
+            <span class="truncate pr-2">${SECTION_NAMES[s]}</span>
+            <span class="text-neu font-extrabold shrink-0">${st.correct}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div class="bg-neu h-2.5 rounded-full" style="width:${pct}%"></div>
+          </div>
+        `;
+        secContainer.appendChild(card);
+      }
+
+      // Default to showing wrong questions (if any), else all
+      filterReview(wrong > 0 ? 'wrong' : 'all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterReview(mode) {
+      // Update button styles
+      const modes = ['wrong', 'unanswered', 'correct', 'all'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`filter-${m}`);
+        if (m === mode) {
+          btn.className = 'filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border bg-neu text-white border-neu shadow-sm';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+        }
+      });
+
+      const container = document.getElementById('review-container');
+      container.innerHTML = '';
+      let count = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const ua = userAnswers[idx];
+        const isCorrect = ua === q.a;
+        const isUnanswered = ua === null;
+        const isWrong = ua !== null && ua !== q.a;
+
+        if (mode === 'wrong' && !isWrong) return;
+        if (mode === 'unanswered' && !isUnanswered) return;
+        if (mode === 'correct' && !isCorrect) return;
+        count++;
+
+        let statusBadge = '';
+        if (isCorrect) statusBadge = '<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Đúng</span>';
+        else if (isWrong) statusBadge = '<span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-full">Sai</span>';
+        else statusBadge = '<span class="bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full">Chưa làm</span>';
+
+        let optionsHtml = '';
+        q.o.forEach((optText, optIdx) => {
+          let cls = 'p-3 rounded-lg border text-sm flex items-start space-x-2.5 ';
+          if (optIdx === q.a) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+          } else if (optIdx === ua && isWrong) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold line-through';
+          } else {
+            cls += 'bg-white border-slate-200 text-slate-600';
+          }
+          optionsHtml += `
+            <div class="${cls}">
+              <span class="font-bold shrink-0">${LETTERS[optIdx]}.</span>
+              <span>${optText}</span>
+            </div>
+          `;
+        });
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center space-x-2">
+              <span class="bg-neu text-white text-xs font-bold px-2.5 py-1 rounded-md">Câu ${idx + 1}</span>
+              <span class="text-xs font-medium text-slate-500">${SECTION_NAMES[q.s]}</span>
+            </div>
+            ${statusBadge}
+          </div>
+          <p class="font-semibold text-slate-900 text-sm sm:text-base mb-4 leading-relaxed">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">${optionsHtml}</div>
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-neu">Giải thích chi tiết:</strong> ${q.e}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 font-medium">
+            Không có câu hỏi nào trong mục này.
+          </div>
+        `;
+      }
+    }
+
+    function resetExam() {
+      isSubmitted = false;
+      currentIndex = 0;
+      userAnswers = new Array(100).fill(null);
+      flagged = new Array(100).fill(false);
+      timerPaused = false;
+      document.getElementById('timer-icon-pause').classList.remove('hidden');
+      document.getElementById('timer-icon-play').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
